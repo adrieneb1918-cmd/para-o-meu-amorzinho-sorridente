@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eu te amo mais! ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --cor-primaria: #ff4757;
+            --cor-secundaria: #ff758c;
+            --cor-fundo: #fff5f5;
+            --cor-texto: #2f3542;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+
+        body { background-color: var(--cor-fundo); color: var(--cor-texto); overflow-x: hidden; }
+
+        /* Capa de Entrada */
+        #capa {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1516589174184-e6646f654862?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); /* Substitua por uma foto de capa de vocês */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        #capa h1 { font-size: 3.5rem; margin-bottom: 20px; animation: bounce 2s infinite; }
+
+        .btn-comecar {
+            background: var(--cor-primaria);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Container Principal */
+        .main-content { display: none; padding: 20px; max-width: 800px; margin: 0 auto; }
+
+        /* Música */
+        .music-player {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* Contador */
+        .contador-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        #timer { font-size: 1.5rem; font-weight: bold; color: var(--cor-primaria); margin-top: 10px; }
+
+        /* Joguinho/Quiz */
+        .quiz-section {
+            background: #fff;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            border: 2px solid var(--cor-secundaria);
+        }
+
+        .pergunta { margin-bottom: 15px; font-weight: bold; }
+        .input-quiz {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+        }
+
+        /* Galeria Bloqueada */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .foto-box {
+            position: relative;
+            height: 200px;
+            background: #eee;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .foto-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none; /* Escondida até desbloquear */
+        }
+
+        .lock-icon { font-size: 2rem; color: #ccc; }
+
+        /* Texto de Amor */
+        .carta-amor {
+            background: #fffdf9;
+            padding: 40px;
+            border-radius: 5px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            line-height: 1.8;
+            border-left: 5px solid var(--cor-primaria);
+            font-style: italic;
+            white-space: pre-line;
+        }
+
+        /* Prêmios */
+        .premios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .premio-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+            opacity: 0.3; /* Bloqueado inicialmente */
+        }
+
+        .premio-card.unlocked { opacity: 1; border: 2px solid gold; transform: scale(1.05); }
+
+        .premio-card i { font-size: 2rem; color: var(--cor-primaria); margin-bottom: 10px; }
+
+        /* Corações */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            color: var(--cor-secundaria);
+            animation: floatUp linear forwards;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp { to { transform: translateY(-105vh) rotate(360deg); opacity: 0; } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        @media (max-width: 600px) {
+            #capa h1 { font-size: 2.2rem; }
+            .galeria { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="capa">
+        <h1>Eu te amo mais! ❤️</h1>
+        <p>Preparei algo especial para você...</p>
+        <br>
+        <button class="btn-comecar" onclick="iniciar()">Clique para abrir, amor</button>
+    </section>
+
+    <div class="main-content" id="conteudo">
+        
+        <div class="music-player">
+            <p><i class="fas fa-music"></i> Nossa trilha sonora (Daughtry - September)</p>
+            <br>
+            <iframe width="100%" height="80" src="https://www.youtube.com/embed/nJzBcKM3ZIE?autoplay=0" title="Daughtry - September" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <div class="contador-container">
+            <h3>Nosso tempo de felicidade:</h3>
+            <div id="timer"></div>
+            <p>desde 27 de agosto de 2017</p>
+        </div>
+
+        <section class="quiz-section">
+            <h3>🔑 Desbloqueie nossas lembranças</h3>
+            <p>Responda para liberar as fotos e seus prêmios:</p>
+            <br>
+            <div id="quiz-area">
+                <p class="pergunta">1. Em qual mês comemoramos nosso aniversário de namoro? (Escreva por extenso)</p>
+                <input type="text" id="resp1" class="input-quiz" placeholder="Sua resposta...">
+                <button class="btn-comecar" style="padding: 10px 20px; font-size: 0.9rem;" onclick="checarQuiz()">Verificar</button>
+            </div>
+        </section>
+
+        <div class="galeria" id="galeria">
+            <div class="foto-box" id="f1">
+                <i class="fas fa-lock lock-icon"></i>
+                <img src="https://imgur.com/a/7JDjnOe" alt="Foto 1">
+            </div>
+            <div class="foto-box" id="f2">
+                <i class="fas fa-lock lock-icon"></i>
+                <img src="https://imgur.com/a/u5LdRHj" alt="Foto 2">
+            </div>
+            <div class="foto-box" id="f3">
+                <i class="fas fa-lock lock-icon"></i>
+                <img src="https://imgur.com/a/Ul5XMra" alt="Foto 3">
+            </div>
+            <div class="foto-box" id="f4">
+                <i class="fas fa-lock lock-icon"></i>
+                <img src="https://imgur.com/a/2FmxG5Q" alt="Foto 4">
+            </div>
+            <div class="foto-box" id="f5">
+                <i class="fas fa-lock lock-icon"></i>
+                <img src="https://imgur.com/a/0JVKtZg" alt="Foto 5">
+            </div>
+            <div class="foto-box" id="f6">
+                <i class="fas fa-lock lock-icon"></i>
+                <img src="https://imgur.com/a/8DxZbET" alt="Foto 6">
+            </div>
+        </div>
+
+        <div class="carta-amor" id="carta" style="display:none;">
+            <p>
+                Você sabe que eu gaguejo e falo demais. Mas o meu amor sempre será maior e mais prolongado que meus travamentos ou gagueira. 
+                
+                Espero que se sinta bem, estou tentando por você, sei que você pensa que é difícil e que eu sou difícil e peço perdão por isso. Mas quero ser melhor. Lhe agradeço por sempre estar junto, lhe agradeço por estar comigo e lhe amo. 
+
+                Quero estar sempre ao seu lado, ou pelo menos até quando você aguentar. Te amo muito, com muita intensidade que dói. Você coloriu minha vida com toda a sua alegria. 
+
+                O seu sorriso doce, sua alegria, suas danças, suas cantorias, tudo me encanta. Até suas piadas, suas mordidas, seus gritos kkkkk. Amo você por completo e por inteiro...
+            </p>
+        </div>
+
+        <h3 id="titulo-premios" style="display:none; text-align: center; margin-bottom: 20px;">🎁 Seus Prêmios Desbloqueados:</h3>
+        <div class="premios-grid">
+            <div class="premio-card" id="p1">
+                <i class="fas fa-spa"></i>
+                <p>Massagem Completa</p>
+            </div>
+            <div class="premio-card" id="p2">
+                <i class="fas fa-hand-holding-heart"></i>
+                <p>Sessão de Cafuné</p>
+            </div>
+            <div class="premio-card" id="p3">
+                <i class="fas fa-utensils"></i>
+                <p>Sua Comida Favorita</p>
+            </div>
+            <div class="premio-card" id="p4">
+                <i class="fas fa-couch"></i>
+                <p>Vale Noite de Filmes</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Configuração da Data: 27/08/2017
+        const dataInicio = new Date(2017, 7, 27, 0, 0, 0); 
+
+        function iniciar() {
+            document.getElementById('capa').style.display = 'none';
+            document.getElementById('conteudo').style.display = 'block';
+            setInterval(criarCoracao, 400);
+            atualizarContador();
+            setInterval(atualizarContador, 1000);
+        }
+
+        function atualizarContador() {
+            const agora = new Date();
+            const diff = agora - dataInicio;
+
+            const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutos = Math.floor((diff / 1000 / 60) % 60);
+            const segundos = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('timer').innerHTML = 
+                ${dias} dias, ${horas}h ${minutos}m ${segundos}s;
+        }
+
+        function checarQuiz() {
+            const resp = document.getElementById('resp1').value.toLowerCase().trim();
+            
+            // Resposta correta: Agosto
+            if(resp === "agosto") {
+                // Desbloqueia Fotos
+                const fotos = document.querySelectorAll('.foto-box img');
+                const icones = document.querySelectorAll('.lock-icon');
+                fotos.forEach(img => img.style.display = 'block');
+                icones.forEach(i => i.style.display = 'none');
+
+                // Desbloqueia Prêmios
+                const cards = document.querySelectorAll('.premio-card');
+                cards.forEach(c => c.classList.add('unlocked'));
+
+                // Mostra Carta e Título
+                document.getElementById('carta').style.display = 'block';
+                document.getElementById('titulo-premios').style.display = 'block';
+                
+                document.getElementById('quiz-area').innerHTML = "<p style='color:green; font-weight:bold;'>✨ Parabéns! Tudo foi desbloqueado com sucesso! ❤️</p>";
+            } else {
+                alert("Resposta errada, amor! Tente novamente. Dica: é o mês do nosso início!");
+            }
+        }
+
+        function criarCoracao() {
+            const hearts = ['❤️', '💖', '💕', '💗'];
+            const h = document.createElement('div');
+            h.classList.add('heart');
+            h.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = Math.random() * 20 + 10 + 'px';
+            h.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
